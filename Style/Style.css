@@ -1,0 +1,394 @@
+/* =======================================================
+   CONFIGURAÇÕES GLOBAIS E FUNDO DE BOUTIQUE
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Fonte padrão Montserrat para o texto geral */
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    /* Fundo Pérola Rosada, fixo na tela para não esticar ao rolar */
+    background-color: #fdfafb;
+    background-image: 
+        radial-gradient(circle at 0% 0%, rgba(255, 228, 235, 0.7) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(235, 237, 240, 0.8) 0%, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #333;
+    padding-bottom: 50px;
+}
+
+/* =======================================================
+   HEADER E TÍTULO PRINCIPAL
+   ======================================================= */
+.header-catalogo {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.75); 
+    backdrop-filter: blur(15px);
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+}
+
+h1 {
+    /* Fonte Elegante Playfair Display para a Marca */
+    font-family: 'Playfair Display', serif;
+    color: #d81b60;
+    font-size: 3.8rem;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    /* Sombra delicada para dar destaque ao nome */
+    text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.15);
+}
+
+.filtro-custom-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.filtro-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #fff0f5;
+    color: #d81b60;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: 1px solid #fce4ec;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(216, 27, 96, 0.1);
+}
+
+.filtro-btn:hover {
+    background-color: #d81b60;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(216, 27, 96, 0.25);
+    transform: translateY(-2px);
+}
+
+/* =======================================================
+   MENU DE FILTROS SUSPENSO
+   ======================================================= */
+.filtro-dropdown {
+    position: absolute;
+    top: 120%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background-color: #ffffff;
+    width: 260px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.filtro-dropdown.ativo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.filtro-dropdown ul {
+    list-style: none;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+.filtro-dropdown ul::-webkit-scrollbar { width: 6px; }
+.filtro-dropdown ul::-webkit-scrollbar-track { background: #f1f1f1; }
+.filtro-dropdown ul::-webkit-scrollbar-thumb { background: #d81b60; border-radius: 10px; }
+
+.filtro-dropdown > ul > li[data-tipo] {
+    padding: 12px 25px;
+    text-align: left;
+    color: #555;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-bottom: 1px solid #fafafa;
+}
+
+.filtro-dropdown > ul > li[data-tipo]:last-child {
+    border-bottom: none;
+}
+
+.filtro-dropdown > ul > li[data-tipo]:hover {
+    background-color: #fff0f5;
+    color: #d81b60;
+    padding-left: 30px;
+}
+
+.destaque-todos {
+    color: #d81b60 !important;
+    font-weight: 700 !important;
+    border-bottom: 2px solid #f0f0f0 !important;
+}
+
+/* =======================================================
+   ESTILOS DO SUBMENU (Ex: Lençóis)
+   ======================================================= */
+.menu-com-sub {
+    padding: 0 !important;
+}
+
+.menu-item-texto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    color: #555;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid #fafafa;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu-item-texto:hover {
+    background-color: #fff0f5;
+    color: #d81b60;
+    padding-left: 30px;
+}
+
+.setinha {
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+    color: #bbb;
+}
+
+.menu-com-sub.aberto .setinha {
+    transform: rotate(180deg);
+    color: #d81b60;
+}
+
+.sub-menu {
+    display: none !important; 
+    background-color: #fafafa;
+    border-top: 1px solid #f0f0f0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-com-sub.aberto .sub-menu {
+    display: block !important; 
+    animation: deslizarSubmenu 0.3s ease;
+}
+
+.sub-menu li {
+    padding: 10px 25px 10px 45px !important;
+    font-size: 0.95rem;
+    color: #666;
+    font-weight: 500;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sub-menu li:hover {
+    background-color: #ffeef3;
+    color: #d81b60;
+    padding-left: 50px !important;
+}
+
+@keyframes deslizarSubmenu {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =======================================================
+   SEÇÕES DA HOME (PRATELEIRAS HORIZONTAIS)
+   ======================================================= */
+#home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.categoria-secao {
+    margin-bottom: 70px;
+}
+
+.categoria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.categoria-header h2 {
+    /* Fonte da marca nas prateleiras também! */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #d81b60;
+    letter-spacing: 0.5px;
+    font-style: italic;
+}
+
+.ver-mais-btn {
+    text-decoration: none;
+    color: #666;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s, transform 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ver-mais-btn:hover {
+    color: #d81b60;
+    transform: translateX(5px);
+}
+
+.carrossel-itens {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding-bottom: 25px; 
+    scroll-behavior: smooth;
+    scrollbar-width: none; 
+    -ms-overflow-style: none;  
+}
+
+.carrossel-itens::-webkit-scrollbar {
+    display: none; 
+}
+
+.carrossel-itens .cartao-item {
+    flex: 0 0 auto; 
+    width: 250px; 
+}
+
+/* =======================================================
+   ESTILOS DO CARTÃO
+   ======================================================= */
+.grid-catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.cartao-item {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.cartao-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(216, 27, 96, 0.08);
+}
+
+.cartao-item img {
+    width: 100%;
+    height: 280px; 
+    object-fit: cover;
+    background-color: #fafafa;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.cartao-item h3 {
+    font-size: 1.15rem;
+    margin: 18px 15px 8px;
+    color: #333;
+    font-weight: 600;
+}
+
+.cartao-item p.preco {
+    color: #28a745;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.cartao-item p.id-tipo {
+    font-size: 0.75rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* =======================================================
+   BOTÃO DO WHATSAPP
+   ======================================================= */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    background-color: #25d366;
+    border-radius: 50%;
+    box-shadow: 0px 6px 15px rgba(37, 211, 102, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-btn img {
+    width: 38px;
+    height: 38px;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0px 8px 25px rgba(37, 211, 102, 0.5);
+}
+
+/* =======================================================
+   RESPONSIVIDADE GERAL
+   ======================================================= */
+@media (max-width: 768px) {
+    .header-catalogo {
+        padding: 30px 15px;
+        border-radius: 0 0 20px 20px;
+    }
+    
+    h1 { 
+        font-size: 2.8rem; 
+    }
+    
+    .filtro-dropdown { width: 240px; }
+    
+    .categoria-header h2 { font-size: 1.8rem; }
+    
+    .carrossel-itens .cartao-item { width: 200px; }
+    .carrossel-itens .cartao-item img { height: 240px; }
+}

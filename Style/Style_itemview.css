@@ -1,0 +1,347 @@
+/* =======================================================
+   CONFIGURAÇÕES GLOBAIS E FUNDO DE BOUTIQUE
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body.detalhe-page {
+    /* Fundo Pérola Rosada, igual ao index */
+    background-color: #fdfafb;
+    background-image: 
+        radial-gradient(circle at 0% 0%, rgba(255, 228, 235, 0.7) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(235, 237, 240, 0.8) 0%, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #333;
+    padding-bottom: 50px;
+}
+
+/* =======================================================
+   HEADER E NAVEGAÇÃO
+   ======================================================= */
+.header-detalhe {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    padding: 20px 30px;
+    
+    /* Efeito de Vidro no Header do Produto também */
+    background: rgba(255, 255, 255, 0.75); 
+    backdrop-filter: blur(15px);
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+}
+
+.espacador-header {
+    width: 160px; /* Ajuda a manter o H1 centralizado no PC */
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #d81b60;
+    font-size: 3rem;
+    letter-spacing: 1px;
+    margin-bottom: 0;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.15);
+}
+
+/* Botão Voltar Profissional */
+.voltar-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+    border-radius: 50px; /* Arredondado para combinar com os filtros */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.voltar-btn:hover {
+    background-color: #fff0f5;
+    color: #d81b60;
+    border-color: #fce4ec;
+    transform: translateX(-3px); /* Efeito sutil de voltar */
+}
+
+/* =======================================================
+   GRID DA VISUALIZAÇÃO E-COMMERCE
+   ======================================================= */
+.item-detalhe-wrapper {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 20px;
+    /* Sombreamento mais macio para parecer papel stock */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06); 
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.visualizacao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 50px;
+    align-items: center; 
+}
+
+/* =======================================================
+   NOVO CARROSSEL DE IMAGENS
+   ======================================================= */
+.detalhe-imagem-container {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    background-color: #fafafa;
+    border: 1px solid #f0f0f0;
+    overflow: hidden; 
+}
+
+.carrossel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; 
+    scroll-behavior: smooth;
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+}
+
+.carrossel-track::-webkit-scrollbar {
+    display: none; 
+}
+
+.carrossel-slide {
+    flex: 0 0 100%; 
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+    padding: 10px;
+    scroll-snap-align: center; 
+}
+
+.carrossel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    color: #d81b60;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.carrossel-btn:hover {
+    background-color: #d81b60;
+    color: #fff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carrossel-btn.prev { left: 15px; }
+.carrossel-btn.next { right: 15px; }
+
+.carrossel-indicador {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+    padding: 10px 0;
+    font-weight: bold;
+    background-color: #fafafa;
+}
+
+/* =======================================================
+   INFORMAÇÕES DO PRODUTO
+   ======================================================= */
+.detalhe-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detalhe-tipo {
+    text-transform: uppercase;
+    color: #d81b60;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.detalhe-info h1 {
+    font-family: 'Playfair Display', serif; /* Título do produto mais chic */
+    font-size: 2.8rem;
+    text-align: left;
+    margin-bottom: 15px;
+    color: #222;
+    letter-spacing: normal;
+    font-weight: 700;
+}
+
+.detalhe-id {
+    color: #888;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.detalhe-preco {
+    font-size: 3.2rem;
+    color: #28a745;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+/* =======================================================
+   CAIXA DE DESTAQUE E BOTÃO COMPRAR
+   ======================================================= */
+.chamada-acao {
+    background-color: #fff0f5; 
+    border-left: 5px solid #d81b60;
+    padding: 18px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 25px;
+}
+
+.chamada-acao p {
+    color: #d81b60;
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+}
+
+.chamada-acao span {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.comprar-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px; /* Arredondado para ficar mais amigável */
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.btn-zap {
+    background-color: #25d366;
+    color: white;
+    box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-zap:hover {
+    background-color: #1ebc5a;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    transform: translateY(-4px);
+}
+
+/* =======================================================
+   BOTÃO FLUTUANTE DO WHATSAPP
+   ======================================================= */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    border-radius: 50%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-btn img {
+    width: 35px;
+    height: 35px;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* =======================================================
+   RESPONSIVIDADE (Celulares e Tablets)
+   ======================================================= */
+@media (max-width: 768px) {
+    .header-detalhe {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .espacador-header {
+        display: none;
+    }
+    
+    .voltar-btn {
+        align-self: flex-start;
+    }
+    
+    .item-detalhe-wrapper {
+        padding: 25px 20px; 
+        margin: 0 10px 30px 10px; 
+        width: auto;
+        overflow: hidden; 
+    }
+
+    .visualizacao-grid { 
+        display: flex;
+        flex-direction: column;
+        gap: 20px; 
+    }
+
+    .detalhe-info, .chamada-acao, .comprar-btn {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box; 
+    }
+
+    .detalhe-info h1 { 
+        font-size: 2rem; 
+    }
+    
+    .detalhe-preco { 
+        font-size: 2.5rem; 
+        margin-bottom: 20px; 
+    }
+    
+    .chamada-acao {
+        padding: 15px;
+    }
+
+    .carrossel-btn {
+        display: none; 
+    }
+}
